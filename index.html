@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naura | Space Portfolio</title>
+  <meta name="description"
+    content="Portofolio Naura - Fullstack Developer yang berfokus pada pengembangan website, mobile, dan software.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+  <!-- Pure JS Procedural Animated Top Black Hole Cosmic Background -->
+  <div class="blackhole-bg-container">
+    <canvas id="blackhole-canvas"></canvas>
+    <div class="blackhole-vignette"></div>
+  </div>
+
+  <!-- Preloader / Splash Screen -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="preloader-orbit">
+        <div class="orbit-ring ring-outer"></div>
+        <div class="orbit-ring ring-inner"></div>
+        <div class="logo-emblem">
+          <svg width="42" height="42" viewBox="0 0 100 100" fill="none">
+            <path d="M20 20 H80 L50 50 Z" stroke="url(#logo-grad1)" stroke-width="6" fill="none" />
+            <path d="M20 80 L50 50 L80 80" stroke="url(#logo-grad2)" stroke-width="6" fill="none" />
+            <defs>
+              <linearGradient id="logo-grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#06b6d4" />
+              </linearGradient>
+              <linearGradient id="logo-grad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="preloader-title">Naura.</h1>
+      <p class="preloader-subtitle">FULLSTACK DEVELOPER • SPACE PORTFOLIO</p>
+
+      <div class="preloader-progress-container">
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+        <div class="progress-info">
+          <span class="status-lbl">LOADING SPACE ENVIRONMENT...</span>
+          <span id="progress-text" class="status-num">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar Header (Exact Match to Screenshot) -->
+  <header class="navbar-header">
+    <nav class="navbar container">
+      
+      <!-- Brand Logo Left -->
+      <a href="#hero" class="nav-brand">
+        <div class="logo-icon-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <circle cx="12" cy="12" r="3" fill="#38bdf8" />
+            <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)" />
+            <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(150 12 12)" />
+          </svg>
+        </div>
+        <span class="brand-name">Naura</span>
+      </a>
+
+      <!-- Center Pill Navigation Container -->
+      <div class="nav-pill-wrapper">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Social Media Icons -->
+      <div class="header-social-icons">
+        <a href="https://www.instagram.com/naurahusniah_?igsh=bWJndWgzd2tzMDg=" target="_blank" class="social-btn" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a href="https://t.me/benzsoulzy" target="_blank" class="social-btn" title="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- Main Hero Section (Matching Screenshot Exactly) -->
+  <section id="hero" class="hero-section">
+    <div class="container hero-split-container">
+
+      <!-- Left Column: Headline & Intro Copy -->
+      <div class="hero-left-content reveal-left">
+        
+        <!-- Welcome Badge -->
+        <div class="welcome-pill-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#b49bff">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+          </svg>
+          <span>Fullstack Developer</span>
+        </div>
+
+        <!-- Headline Titles -->
+        <div class="hero-headline-group">
+          <h1 class="headline-purple-gradient">Hello Everyone</h1>
+          <h1 class="headline-white">I'm Naura</h1>
+        </div>
+
+        <!-- Subtitle Paragraph -->
+        <p class="hero-intro-paragraph">
+          Seorang Fullstack Developer yang berfokus pada pengembangan website, mobile, dan software. Saya juga memiliki minat dalam desain, sehingga mampu menciptakan aplikasi yang fungsional sekaligus menarik secara visual.
+        </p>
+
+        <!-- Learn More Button -->
+        <div class="hero-action-row">
+          <a href="https://drive.google.com/file/d/18ZbtOpR8tLAPaCI9fLO7YK-GWdTzBZs3/view?usp=sharing" target="_blank" class="btn-learn-more">
+            Learn more
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Orbital Tech Radar Web Target -->
+      <div class="hero-right-orbital reveal-right">
+        <div class="orbital-radar-container">
+          
+          <!-- Concentric Orbit Target Rings -->
+          <div class="radar-ring ring-1"></div>
+          <div class="radar-ring ring-2"></div>
+          <div class="radar-ring ring-3"></div>
+
+          <!-- Radar Crosshair Lines -->
+          <div class="radar-line line-h"></div>
+          <div class="radar-line line-v"></div>
+          <div class="radar-line line-d1"></div>
+          <div class="radar-line line-d2"></div>
+
+          <!-- Orbiting Tech Icon Cards -->
+          <!-- Center: TS -->
+          <div class="tech-card card-center">
+            <span>TS</span>
+          </div>
+
+          <!-- Top: React -->
+          <div class="tech-card card-top">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#61dafb" stroke-width="2">
+              <circle cx="12" cy="12" r="3" fill="#61dafb"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" />
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+            </svg>
+          </div>
+
+          <!-- Top Right: JS -->
+          <div class="tech-card card-top-right">
+            <span class="js-text">JS</span>
+          </div>
+
+          <!-- Right: Prisma / Delta -->
+          <div class="tech-card card-right">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/>
+            </svg>
+          </div>
+
+          <!-- Middle Right: AWS -->
+          <div class="tech-card card-mid-right">
+            <span class="aws-text">aws</span>
+          </div>
+
+          <!-- Bottom Right: GitHub -->
+          <div class="tech-card card-bottom-right">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </div>
+
+          <!-- Bottom: HTML5 -->
+          <div class="tech-card card-bottom">
+            <span class="html-text">5</span>
+          </div>
+
+          <!-- Bottom Left: CSS3 -->
+          <div class="tech-card card-bottom-left">
+            <span class="css-text">3</span>
+          </div>
+
+          <!-- Left: Node / Bolt -->
+          <div class="tech-card card-left">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#eab308">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+
+          <!-- Top Left: Redux / Orbit -->
+          <div class="tech-card card-top-left">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+              <circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>
+              <circle cx="12" cy="12" r="4" fill="#a855f7"/>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Myself Section (Matching User Reference Image 1 & 2) -->
+  <section id="about" class="about-section container" style="padding: 6rem 2rem;">
+    <h2 class="about-main-title reveal-up">A bit about myself.</h2>
+    
+    <div class="about-grid-wrapper reveal-up delay-1">
+      
+      <!-- Left Photo Card (Naura Portrait Image) -->
+      <div class="about-photo-card glass-card">
+        <img src="assets/images/naura.jpg" alt="Naura" class="about-portrait-img">
+        <div class="photo-overlay-title">Naura</div>
+      </div>
+
+      <!-- Right Content Box -->
+      <div class="about-right-content">
+        
+        <p class="about-bio-text">
+          Halo! Saya <strong style="color: #c084fc;">Naura</strong>, seorang pelajar berusia 16 tahun yang passionate di dunia web development dan teknologi.
+        </p>
+
+        <p class="about-subbio-text">
+          Meski masih muda, saya terus belajar dan mengembangkan skill di bidang JavaScript, TypeScript, React, dan Python. Saya percaya tidak ada kata terlalu dini untuk mulai berkarya di dunia digital. Setiap hari adalah kesempatan belajar hal baru!
+        </p>
+
+        <!-- 6 Info Cards Grid -->
+        <div class="info-cards-grid">
+          
+          <div class="info-card glass-card">
+            <span class="info-icon">📌</span>
+            <div>
+              <span class="info-label">Nama</span>
+              <div class="info-val">Naura</div>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <span class="info-icon">🎂</span>
+            <div>
+              <span class="info-label">Umur</span>
+              <div class="info-val">16 Tahun</div>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <span class="info-icon">👤</span>
+            <div>
+              <span class="info-label">Gender</span>
+              <div class="info-val">Female</div>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <span class="info-icon">📢</span>
+            <div>
+              <span class="info-label">Pendidikan</span>
+              <div class="info-val">Pelajar</div>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <span class="info-icon">📊</span>
+            <div>
+              <span class="info-label">Status</span>
+              <div class="info-val">Pelajar</div>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <span class="info-icon">🌐</span>
+            <div>
+              <span class="info-label">Location</span>
+              <div class="info-val">Indonesia</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Developer Motto Box -->
+        <div class="developer-motto-box glass-card">
+          <p class="motto-text">"Muda bukan halangan. Setiap baris kode yang saya tulis adalah langkah menuju masa depan yang saya impikan."</p>
+          <span class="motto-author">— Developer Motto</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills-section container" style="padding: 6rem 2rem;">
+    <div class="section-title-wrapper reveal-up" style="text-align: center; margin-bottom: 4rem;">
+      <div class="welcome-pill-badge" style="margin: 0 auto 1rem;">
+        <span>Skills &amp; Tools</span>
+      </div>
+      <h2 style="font-size: 2.8rem; font-family: 'Space Grotesk', sans-serif; margin-bottom: 1rem;">
+        Making apps with modern technologies.
+      </h2>
+      <p style="color: #9ca3af; font-size: 1.1rem;">Never miss a task, deadline or idea.</p>
+    </div>
+
+    <!-- Tech Stack Grid (Only VS Code, Figma, JavaScript, CSS - Images/Icons Only, No Text) -->
+    <div class="skills-grid reveal-up delay-1" style="display: flex; justify-content: center; align-items: center; gap: 2.5rem; max-width: 800px; margin: 0 auto; flex-wrap: wrap;">
+      
+      <!-- VS Code -->
+      <div class="glass-card skill-card-item" style="padding: 2rem; display: flex; align-items: center; justify-content: center; width: 130px; height: 130px; border-radius: 20px;" title="VS Code">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+          <path d="M23.15 2.587L16.5 7.82 5.5 1.5 1.5 4v16l4 2.5 11-6.32 6.65 5.233a.75.75 0 001.217-.59V3.177a.75.75 0 00-1.217-.59zM18 17.27L8.5 12 18 6.73v10.54z" fill="#007ACC"/>
+        </svg>
+      </div>
+
+      <!-- Figma -->
+      <div class="glass-card skill-card-item" style="padding: 2rem; display: flex; align-items: center; justify-content: center; width: 130px; height: 130px; border-radius: 20px;" title="Figma">
+        <svg width="48" height="64" viewBox="0 0 38 57" fill="none">
+          <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38H19V28.5Z" fill="#0ACF83"/>
+          <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#1ABCFE"/>
+          <path d="M0 28.5C0 23.2533 4.25329 19 9.5 19H19V38H9.5C4.25329 38 0 33.7467 0 28.5Z" fill="#A259FF"/>
+          <path d="M0 9.5C0 4.25329 4.25329 0 9.5 0H19V19H9.5C4.25329 19 0 14.7467 0 9.5Z" fill="#F24E1E"/>
+          <path d="M19 0H28.5C33.7467 0 38 4.25329 38 9.5C38 14.7467 33.7467 19 28.5 19H19V0Z" fill="#FF7262"/>
+        </svg>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="glass-card skill-card-item" style="padding: 2rem; display: flex; align-items: center; justify-content: center; width: 130px; height: 130px; border-radius: 20px;" title="JavaScript">
+        <svg width="64" height="64" viewBox="0 0 24 24">
+          <rect width="24" height="24" rx="4" fill="#F7DF1E"/>
+          <path d="M7.87 18.25c.6.35 1.34.6 2.15.6 1.15 0 1.77-.55 1.77-1.35 0-.85-.62-1.2-1.74-1.68l-.6-.26c-1.72-.74-2.88-1.65-2.88-3.66 0-2.33 1.83-4 4.77-4 1.3 0 2.37.28 3.1.66l-.75 1.96c-.53-.26-1.36-.51-2.28-.51-1.33 0-2.04.66-2.04 1.48 0 .9.65 1.25 1.86 1.75l.6.26c1.94.81 3.01 1.74 3.01 3.76 0 2.5-1.9 4.14-5.15 4.14-1.5 0-2.77-.38-3.56-.83l.79-2.15zM1.8 18.06c.55.32 1.32.55 2.12.55 1.15 0 1.73-.48 1.73-1.6v-7.38h2.62v7.46c0 2.5-1.46 3.78-4.06 3.78-1.28 0-2.35-.3-3.08-.75l.67-2.06z" fill="#000000"/>
+        </svg>
+      </div>
+
+      <!-- CSS -->
+      <div class="glass-card skill-card-item" style="padding: 2rem; display: flex; align-items: center; justify-content: center; width: 130px; height: 130px; border-radius: 20px;" title="CSS3">
+        <svg width="64" height="64" viewBox="0 0 24 24">
+          <path d="M1.5 0h21l-1.91 21.563L11.97 24l-8.564-2.438L1.5 0zm17.09 4.413H5.41l.36 4.05h11.23l-.44 4.888-4.59 1.242-4.57-1.242-.3-3.328H2.98l.58 6.547 8.41 2.336 8.43-2.336 1.21-13.567z" fill="#1572B6"/>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section container" style="padding: 6rem 2rem;">
+    <div class="section-title-wrapper reveal-up" style="text-align: center; margin-bottom: 3.5rem;">
+      <h2 style="font-size: 2.8rem; font-family: 'Space Grotesk', sans-serif;">
+        My <span class="headline-purple-gradient">Projects</span>
+      </h2>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid reveal-up delay-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+      
+      <div class="glass-card project-card" style="padding: 1.8rem;">
+        <h3 style="font-size: 1.35rem; margin-bottom: 0.8rem;">Sistem Informasi Manajemen Aset 79</h3>
+        <p style="color: #9ca3af; font-size: 0.92rem; line-height: 1.6;">
+          Sistem informasi manajemen aset yang dirancang khusus untuk mengelola stok barang elektronik dan peralatan gudang secara real-time.
+        </p>
+      </div>
+
+      <div class="glass-card project-card" style="padding: 1.8rem;">
+        <h3 style="font-size: 1.35rem; margin-bottom: 0.8rem;">Website Peminjaman Barang Lab RPL</h3>
+        <p style="color: #9ca3af; font-size: 0.92rem; line-height: 1.6;">
+          Sistem manajemen peminjaman barang berbasis web untuk laboratorium RPL. Memudahkan pengelolaan inventaris & pencatatan digital.
+        </p>
+      </div>
+
+      <div class="glass-card project-card" style="padding: 1.8rem;">
+        <h3 style="font-size: 1.35rem; margin-bottom: 0.8rem;">Website Absensi-wajah</h3>
+        <p style="color: #9ca3af; font-size: 0.92rem; line-height: 1.6;">
+          Sistem absensi berbasis web untuk mencatat kehadiran siswa secara digital. Memudahkan proses presensi, pengelolaan data kehadiran, dan pembuatan laporan secara cepat.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section container" style="padding: 6rem 2rem;">
+    <div class="section-title-wrapper reveal-up" style="text-align: center; margin-bottom: 3.5rem;">
+      <div class="welcome-pill-badge" style="margin: 0 auto 1rem;">
+        <span>📬 GET IN TOUCH</span>
+      </div>
+      <h2 style="font-size: 2.8rem; font-family: 'Space Grotesk', sans-serif; margin-bottom: 1rem;">
+        Let's Connect &amp; <span class="headline-purple-gradient">Collaborate</span>
+      </h2>
+      <p style="color: #9ca3af; font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+        Punya ide proyek menarik, pertanyaan, atau ingin berdiskusi? Jangan ragu untuk menghubungi saya!
+      </p>
+    </div>
+
+    <div class="contact-grid-wrapper reveal-up delay-1">
+      
+      <!-- Left Column: Contact Cards & Info -->
+      <div class="contact-info-column">
+        
+        <div class="glass-card contact-info-card">
+          <div class="contact-icon-box">📧</div>
+          <div>
+            <span class="contact-card-label">Email</span>
+            <a href="mailto:naura@example.com" class="contact-card-val">naurahusmiah@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="glass-card contact-info-card">
+          <div class="contact-icon-box">💬</div>
+          <div>
+            <span class="contact-card-label">WhatsApp</span>
+            <a href="https://wa.me/+6289601722012" target="_blank" class="contact-card-val">+62 895-3864-05070</a>
+          </div>
+        </div>
+
+        <div class="glass-card contact-info-card">
+          <div class="contact-icon-box">📍</div>
+          <div>
+            <span class="contact-card-label">Location</span>
+            <div class="contact-card-val">palembang/ Indonesia</div>
+          </div>
+        </div>
+
+        <!-- Social Badges Row -->
+        <div class="contact-social-row">
+          <a href="https://www.instagram.com/naurahusniah_?igsh=bWJndWgzd2tzMDg=" target="_blank" class="glass-card social-card-item">
+            <span>📷 Instagram @naurahusniah_</span>
+          </a>
+          <a href="https://github.com" target="_blank" class="glass-card social-card-item">
+            <span>🐙 GitHub naura10</span>
+          </a>
+          <a href="https://t.me/benzsoulzy" target="_blank" class="glass-card social-card-item">
+            <span>✈️ Telegram </span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Interactive Glass Contact Form -->
+      <div class="contact-form-column glass-card">
+        <form id="contact-form" onsubmit="handleContactSubmit(event)">
+          
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" id="contact-name" class="form-input" placeholder="Masukkan nama Anda..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Alamat Email</label>
+            <input type="email" id="contact-email" class="form-input" placeholder="nama@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subjek / Topik</label>
+            <input type="text" id="contact-subject" class="form-input" placeholder="Topik diskusi..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Pesan Anda</label>
+            <textarea id="contact-message" class="form-input" rows="4" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit-form" style="width: 100%; justify-content: center;">
+            <span>✨ Kirim Pesan</span>
+          </button>
+
+          <div id="form-status-msg" style="display: none; margin-top: 1rem; text-align: center; color: #34d399; font-weight: 600;"></div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: rgba(3, 0, 20, 0.9); border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 4rem 2rem 2rem;">
+    <div class="container" style="text-align: center; color: #9ca3af; font-size: 0.88rem;">
+      &copy; 2026 Naura. Built with Next.js & Space Canvas.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>

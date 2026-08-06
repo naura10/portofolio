@@ -1,0 +1,104 @@
+/* ==========================================================================
+   SPACE PORTFOLIO - ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+
+/* Preloader Orbit Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Scroll Reveal Bi-directional System */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(70px);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-down {
+  opacity: 0;
+  transform: translateY(-70px);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-70px);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(70px);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.revealed {
+  opacity: 1 !important;
+  transform: translate(0, 0) !important;
+}
+
+/* Stagger Delays */
+.delay-1 { transition-delay: 0.18s; }
+.delay-2 { transition-delay: 0.36s; }
+.delay-3 { transition-delay: 0.54s; }
+.delay-4 { transition-delay: 0.72s; }
+
+@keyframes spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Pulse Glow */
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Gentle Floating Motion */
+@keyframes float-subtle {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.float-animation {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+/* Card Glow Pulse */
+@keyframes neon-pulse {
+  0% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5); }
+  100% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); }
+}
+
+/* 3D Orbiting Tech Icons */
+@keyframes orbit3DSpin {
+  0% { transform: rotateX(68deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes counterOrbitIcon {
+  0% { transform: rotateZ(0deg) rotateX(-68deg) scale(1); }
+  50% { transform: rotateZ(-180deg) rotateX(-68deg) scale(1.15); }
+  100% { transform: rotateZ(-360deg) rotateX(-68deg) scale(1); }
+}
+
+@keyframes starPulseGlow {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 25px #06b6d4, 0 0 45px #a855f7;
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
+    box-shadow: 0 0 35px #38bdf8, 0 0 65px #d946ef;
+  }
+}
